@@ -142,6 +142,57 @@
     .funnel{grid-template-columns:1fr 1fr}
     .fs{border-bottom:1px solid var(--line)}
   }
+
+  /* funnel */
+  .method{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+  .method h3{margin:0 0 8px;font-size:15px}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin-bottom:10px}
+  .chain span{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+  .chain i{font-style:normal;color:var(--ink3)}
+  .method ol{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+  .method table td{white-space:normal;text-align:left;vertical-align:top}
+  .fnl{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .fnl .ft{font-size:12.5px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .fnl .ft small{font-weight:400;color:var(--ink3)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:0;align-items:stretch}
+  .st{padding:8px 10px;border-right:1px dashed var(--line)}
+  .st.res{border-right:0;background:var(--soft);border-radius:8px;min-width:150px}
+  .st .n{font-size:12px;color:var(--ink2)}
+  .st .x{font-size:13px;font-weight:600;margin-top:2px}
+  .st .x .ar{color:var(--ink3);font-weight:400;margin:0 2px}
+  .st .c{font-size:15px;font-weight:700;margin-top:2px}
+  .st .bar{height:6px;background:#eeece6;border-radius:3px;margin-top:6px;position:relative;overflow:hidden}
+  .st .bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+  .st.key{background:#fbfaf6;outline:1.5px solid var(--ink);outline-offset:-1.5px;border-radius:8px}
+  .st .keytag{font-size:11px;color:var(--ink);font-weight:700;margin-top:4px}
+  .fnl .say{font-size:13px;margin-top:10px}
+  .fnl .src{font-size:12.5px;color:var(--ink2);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+  .fnl .src b{color:var(--ink)}
+  @media (max-width:980px){ .method{grid-template-columns:1fr} .steps{grid-template-columns:1fr 1fr} .st{border-right:0;border-bottom:1px dashed var(--line)} }
+
+  .facts li .k{color:var(--ink3)}
+  .guess{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .guess h4{margin:0 0 6px;font-size:13px}
+  .guess h4 small{font-weight:400;color:var(--ink3);margin-left:6px}
+  .guess ul{list-style:disc;padding-left:18px;margin:0}
+  .guess li{display:list-item;border:0;padding:2px 0;font-size:13px;color:var(--ink2)}
+  .summ{margin:0 0 12px;font-size:14px}
+  .summ span{color:var(--ink3);font-size:12px;margin-right:6px}
+  .dgrid{display:grid;grid-template-columns:.95fr 2fr;gap:12px}
+  .four{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+  .four th{background:none;position:static;text-align:left;font-size:12px;color:var(--ink3);padding:0 8px 6px;border-bottom:1px solid var(--line)}
+  .four td{white-space:normal;text-align:left;vertical-align:top;padding:8px;border-bottom:1px dashed var(--line);line-height:1.55}
+  .four tr:last-child td{border-bottom:0}
+  .four td.ln{font-weight:700;width:72px;min-width:72px;color:var(--ink);white-space:nowrap}
+  .four td.ln small{display:block;font-weight:400;color:var(--ink3);font-size:11px}
+  .four td.g{color:var(--ink2)}
+  .four td.g::before{content:"推测 ";font-size:11px;color:var(--warn-ink);border:1px solid #e8d9b0;border-radius:4px;padding:0 4px;margin-right:4px}
+  .four td.g.none::before{content:none}
+  .todo{margin-top:12px;background:var(--soft);border-radius:10px;padding:12px 14px}
+  .todo .ct{font-size:12.5px;font-weight:700;margin-bottom:6px}
+  .todo ul{margin:0;padding-left:18px;font-size:13px;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+  .st .base{font-size:11px;color:var(--ink3);margin-top:2px}
+  @media (max-width:980px){ .dgrid{grid-template-columns:1fr} .todo ul{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -179,15 +230,22 @@
         <div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:4px"><span>0</span><span>目标 10.50</span><span>12</span></div>
       </div>
     </div>
-    <div class="card infer">
-      <h3>初步推论</h3>
-      <div class="sub">根据现有数据整理，供参考，不是定论</div>
+    <div class="card infer facts">
+      <h3>今日数据事实</h3>
+      <div class="sub">以下只列平台数据和回放里看到的内容</div>
       <ul>
-        <li><span class="k">整体</span><span>成交量还可以，ROI 略低于目标。看起来主要是<b>流量退下去后广告没跟着收</b>，钱花得不够准。</span></li>
-        <li><span class="k"><span class="dot bad"></span>需要注意</span><span><b>13 点、19 点</b>两个小时花了全场 31% 的广告费（354.7 万₫），ROI 只有 <b>7.06 / 8.53</b>。 <a href="#A">A</a> <a href="#B">B</a></span></li>
-        <li><span class="k"><span class="dot bad"></span>需要注意</span><span><b>18:40 前后魔芋爽、巧克力面包售罄</b>，同一时段点击下单率是全场最低的 4.36%，两者可能有关。 <a href="#B">B</a></span></li>
-        <li><span class="k"><span class="dot good"></span>可以复制</span><span>12 点短视频引流的 30 分钟卖了 <b>1,950 万₫</b>，ROI 13.89，素材和话术也许能做成固定组合。 <a href="#C">C</a></span></li>
+        <li><span class="k">整体</span><span>GMV 116,455,195₫；广告 ROI 10.35，目标 10.50，差 0.15。</span></li>
+        <li><span class="k"><span class="dot bad"></span>ROI 最低</span><span><b>13 点、19 点</b>小时 ROI <b>7.06 / 8.53</b>，是全场最低的两个整小时；这两小时消耗 354.7 万₫，占全场 31%。同时段大盘曝光在回落。 <a href="#A">A</a> <a href="#B">B</a></span></li>
+        <li><span class="k"><span class="dot bad"></span>下单率最低</span><span><b>18:25–18:55</b> 点击下单率 <b>4.36%</b>，全场最低；同一时段商品点击是全场第二高（2,684），回放中主播口播魔芋爽、巧克力售罄。 <a href="#B">B</a></span></li>
+        <li><span class="k"><span class="dot good"></span>GMV 最高</span><span><b>11:55–12:25</b> GMV <b>19,505,324₫</b>，占全场 16.8%，是全场最高的 30 分钟；这段观看有 58% 来自短视频头像。 <a href="#C">C</a></span></li>
       </ul>
+      <div class="guess">
+        <h4>初步推测<small>未经验证，仅供进一步查</small></h4>
+        <ul>
+          <li>ROI 未达标，可能和流量脉冲结束后广告仍在追量有关（A、B 两段都出现了"曝光回落、消耗上升"）。</li>
+          <li>晚间下单率低，可能和断货有关，需要播中断货时刻才能对上。</li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -262,53 +320,86 @@
     </div>
   </div>
 
+  <div class="card chart" id="heat">
+    <div class="hd">
+      <div><h3>漏斗分时：每个时段是哪一环偏高、哪一环偏低</h3><div class="sub">每 30 分钟 · 颜色 = 与全场水平相比（蓝 = 高于全场，红 = 低于全场，灰 = 接近）· 格内为实际值，悬停看对比</div></div>
+      <div class="legend" style="margin-top:0"><span>事件：抽 = 抽奖 · 置 = 置顶切换 · 缺 = 口播售罄</span><span><i style="background:#dc3c3d"></i>明显低于全场</span><span><i style="background:#efefef"></i>接近全场</span><span><i style="background:#257de0"></i>明显高于全场</span></div>
+    </div>
+    <svg id="c-heat" viewBox="0 0 1000 312"></svg>
+    <div class="obs"><b>怎么看：</b>GMV = 曝光 × 进房率 × 点击/观看 × 点击下单率 × 客单价（即平台公式里的 开播时长 × 每小时曝光 × 进房率 × 观看 GPM）。在线峰值不在乘法里，放在这里辅助看承接；分时平均停留暂无数据。竖着看一列，能看到这个时段哪一环出了变化；横着看一行，能看到某一环在全场的走势。比如 11:55 和 18:25 两列，曝光都是深蓝、进房率都是红，即流量大量进来的同时，进房比例在下降；18:25 还多了一格红色的点击下单率。</div>
+  </div>
+
   <!-- ====== 03 ====== -->
-  <h2>03 <b>异常一览</b> <span>2 处需要注意 · 2 处可能是机会，点卡片看详情</span></h2>
+  <h2>03 <b>异常一览</b> <span>4 个数据明显偏离的时段，标题只写数据，原因均为推测</span></h2>
   <div class="ov">
     <a class="oc" href="#A">
-      <div class="h"><span><span class="dot bad"></span><b>A</b>需要注意</span><span>13:00–15:00</span></div>
-      <div class="title">流量回落后，广告消耗反而最高</div>
-      <div class="kpi"><div class="kl">小时 ROI</div><div class="kv num">13.89<span class="ar">→</span>7.06</div></div>
-      <div class="row"><span>数据</span><span>消耗 +22.5% 到 247.6 万₫，观看 −29.9%</span></div>
-      <div class="row"><span>初步推测</span><span>预算可能集中到了转化较低的抽奖素材 …3944</span></div>
-      <div class="foot"><span class="tag">有单视频数据支持</span><span>看详情 →</span></div>
+      <div class="h"><span><span class="dot bad"></span><b>A</b>指标走低</span><span>13:00–15:00</span></div>
+      <div class="title">曝光回落的同时，广告消耗上升，小时 ROI 降到 7.06</div>
+      <div class="kpi"><div class="kl">小时 ROI（12 点 → 13 点）</div><div class="kv num">13.89<span class="ar">→</span>7.06</div></div>
+      <div class="row"><span>数据</span><span>曝光 −63.6%，消耗 +22.5%，点击/观看 −27.2%</span></div>
+      <div class="row"><span>可能原因</span><span>推测：广告追量流向低转化素材；抽奖观众点击意愿低</span></div>
+      <div class="foot"><span class="tag q">原因为推测</span><span>看详情 →</span></div>
     </a>
     <a class="oc" href="#B">
-      <div class="h"><span><span class="dot bad"></span><b>B</b>需要注意</span><span>18:25–19:55</span></div>
-      <div class="title">晚间流量高峰时出现断货，之后消耗再次偏高</div>
+      <div class="h"><span><span class="dot bad"></span><b>B</b>指标走低</span><span>18:25–19:55</span></div>
+      <div class="title">曝光和点击上升，点击下单率降到全场最低</div>
       <div class="kpi"><div class="kl">点击下单率</div><div class="kv num">7.54%<span class="ar">→</span>4.36%</div></div>
-      <div class="row"><span>数据</span><span>商品点击 +159.6%；19 点 ROI 13.73→8.53</span></div>
-      <div class="row"><span>初步推测</span><span>18:40 前后魔芋爽、巧克力售罄，可能影响下单</span></div>
-      <div class="foot"><span class="tag q">有 1 处证据冲突待核</span><span>看详情 →</span></div>
+      <div class="row"><span>数据</span><span>曝光 +307.9%，点击 +159.6%；19 点 ROI 13.73→8.53</span></div>
+      <div class="row"><span>可能原因</span><span>推测：18:40 前后魔芋爽、巧克力售罄</span></div>
+      <div class="foot"><span class="tag q">原因为推测 · 1 处数据冲突</span><span>看详情 →</span></div>
     </a>
     <a class="oc" href="#C">
-      <div class="h"><span><span class="dot good"></span><b>C</b>可能是机会</span><span>11:55–12:25</span></div>
-      <div class="title">短视频头像引流集中放量，成交为全场最高</div>
+      <div class="h"><span><span class="dot good"></span><b>C</b>指标走高</span><span>11:55–12:25</span></div>
+      <div class="title">曝光和观看大幅上升，30 分钟 GMV 全场最高</div>
       <div class="kpi"><div class="kl">30 分钟 GMV</div><div class="kv num">19,505,324₫</div></div>
-      <div class="row"><span>数据</span><span>曝光 +458.7%，在线 521，ROI 13.89</span></div>
-      <div class="row"><span>初步推测</span><span>多条抽奖素材同时放量，叠加 12:01 切魔芋爽</span></div>
-      <div class="foot"><span class="tag">有渠道与回放数据支持</span><span>看详情 →</span></div>
+      <div class="row"><span>数据</span><span>曝光 +458.7%，在线 521，进房率 2.62%→1.10%</span></div>
+      <div class="row"><span>可能原因</span><span>推测：多条抽奖视频同时起量，叠加切魔芋爽</span></div>
+      <div class="foot"><span class="tag q">原因为推测</span><span>看详情 →</span></div>
     </a>
     <a class="oc" href="#D">
-      <div class="h"><span><span class="dot good"></span><b>D</b>可能是机会</span><span>19:55–21:00</span></div>
-      <div class="title">尾盘人少，但客单价和观看 GPM 最高</div>
-      <div class="kpi"><div class="kl">客单价（30 分钟）</div><div class="kv num">48,394<span class="ar">→</span>70,053₫</div></div>
-      <div class="row"><span>数据</span><span>观看 GPM 3,204,639₫，20 点 ROI 13.17</span></div>
-      <div class="row"><span>初步推测</span><span>原因不明，需看 SKU 成交结构</span></div>
-      <div class="foot"><span class="tag q">推测，待验证</span><span>看详情 →</span></div>
+      <div class="h"><span><span class="dot good"></span><b>D</b>指标走高</span><span>19:55–21:00</span></div>
+      <div class="title">曝光和在线下降，客单价和观看 GPM 上升</div>
+      <div class="kpi"><div class="kl">客单价（30 分钟）</div><div class="kv num">50,602<span class="ar">→</span>70,053₫</div></div>
+      <div class="row"><span>数据</span><span>在线 138→74，观看 GPM 3,204,639₫ 全场最高</span></div>
+      <div class="row"><span>可能原因</span><span>推测：低价入门款售罄；晚间人群偏好大规格</span></div>
+      <div class="foot"><span class="tag q">原因为推测</span><span>看详情 →</span></div>
     </a>
   </div>
 
   <!-- ====== 04 ====== -->
-  <h2>04 <b>异常详情</b> <span>每项按：数据事实 → 初步推测 → 可以考虑的动作</span></h2>
-  <div class="note" style="margin-top:-4px">本次检查范围：全场 43 个 15 分钟窗、22 个 30 分钟窗、14 个广告小时窗、5 个子渠道、532 行素材池、Top 10 候选视频 00–23 点分小时数据（覆盖纯视频消耗 96.3%），以及 12:01 / 13:00 / 18:40 / 20:00 四个节点的回放音画与评论。</div>
+  <h2>04 <b>异常详情</b> <span>每项按：漏斗定位 → 流量 / 人 / 货 / 场四条线 → 建议进一步查</span></h2>
+  <div class="card method">
+    <div>
+      <h3>异常怎么分析</h3>
+      <div class="chain"><span>曝光</span><i>×</i><span>进房率</span><i>=</i><span>观看</span><i>×</i><span>点击/观看</span><i>=</i><span>点击</span><i>×</i><span>点击下单率</span><i>=</i><span>订单</span><i>×</i><span>客单价</span><i>=</i><span>GMV</span></div>
+      <ol>
+        <li><b>先用漏斗定位</b>：异常时段和它前一个时段比，五个环节各变了多少，哪一环对 GMV 的影响最大（下方每个异常的"漏斗拆解"）。</li>
+        <li><b>再往上追</b>（只做推测）：变化最大的那一环，看是什么带来的。曝光变了 → 哪个入口、哪条视频、广告是否加钱、有没有抽奖；进房率变了 → 入口结构；点击变了 → 讲品和置顶；下单率变了 → 库存、价格、话术；客单价变了 → SKU 结构。</li>
+        <li><b>四条线同步看</b>：流量（入口、视频、付费 / 自然）、人（在线、停留、评论）、货（置顶、库存、价格、SKU）、场（主播、话术、抽奖、节奏）。每条线写清楚看到了什么、推测是什么、还缺什么。</li><li><b>基准</b>：每一环同时和"前一个时段"与"全场水平"比，避免拿峰值当基准。</li>
+      </ol>
+    </div>
+    <div>
+      <h3>每一环能追到哪</h3>
+      <div class="scroll" style="max-height:none"><table>
+        <tr><th>环节</th><th>往上追的问题</th><th>现在有没有数据</th></tr>
+        <tr><td>曝光</td><td>哪个入口、哪条视频、付费还是自然推送</td><td>入口、单视频有；<b>付费 / 自然拆分没有</b></td></tr>
+        <tr><td>进房率</td><td>入口结构有没有变</td><td>有（5 个子入口，15 分钟）</td></tr>
+        <tr><td>在线 / 停留</td><td>主播状态、讲品内容、互动</td><td>在线峰值有（15 分钟）；<b>分时平均停留没有</b>，只有整场 31.3s 和广告 10s 留存（小时）</td></tr>
+        <tr><td>点击</td><td>置顶、讲品、抽奖</td><td>有置顶记录、回放节点</td></tr>
+        <tr><td>下单</td><td>库存、价格、话术</td><td>有回放、播后库存；<b>播中断货时刻没有</b></td></tr>
+        <tr><td>客单价</td><td>SKU 规格结构</td><td><b>分时 SKU 成交没有</b></td></tr>
+      </table></div>
+      <p class="note">检查范围：全场 43 个 15 分钟窗、22 个 30 分钟窗、14 个广告小时窗、5 个子渠道、532 行素材池、Top 10 候选视频 00–23 点分小时数据（覆盖纯视频消耗 96.3%），以及 12:01 / 13:00 / 18:40 / 20:00 四个节点的回放音画与评论。</p>
+    </div>
+  </div>
 
   <!-- A -->
   <section class="card det" id="A">
-    <div class="dh"><span class="id">A</span><h3>午间流量回落后，广告消耗反而最高</h3><span class="t">13:00–15:00</span><span class="tag">有单视频数据支持</span></div>
-    <p class="judg"><span>初步判断</span>流量已经回落，但系统继续加大消耗，增量看起来主要流向一条转化偏低的抽奖视频，累计 ROI 从 13.12 回到 10.45。</p>
-    <div class="cols">
-      <div class="col"><div class="ct">数据事实<small>12 点 → 13 点</small></div>
+    <div class="dh"><span class="id">A</span><h3>曝光回落的同时，广告消耗上升，小时 ROI 降到 7.06</h3><span class="t">13:00–15:00</span><span class="tag q">原因为推测</span></div>
+    <p class="summ"><span>数据事实</span>12:25 后曝光下降 70%，13 点广告消耗升到全场最高 247.6 万₫，小时 ROI 从 13.89 降到 7.06，14 点为 8.94；同期进房率、点击下单率、客单价都比 12 点高。</p>
+    <div class="fnl" data-w0="11:55+12:25" data-w1="12:55+13:25" data-lab="12 点 → 13 点（按 30 分钟窗近似，相差 5 分钟）"></div>
+    <div class="dgrid">
+      <div class="col"><div class="ct">关键数据<small>12 点 → 13 点</small></div>
         <div class="mrow"><span class="ml">直播曝光（12:25 后）</span><span class="mv num">605,018<span class="ar">→</span>181,518</span><span class="d up-bad">−70.0%</span></div>
         <div class="mrow"><span class="ml">广告消耗</span><span class="mv num">2,021,147<span class="ar">→</span>2,475,579₫</span><span class="d up-bad">+22.5%，全场最高</span></div>
         <div class="mrow"><span class="ml">观看</span><span class="mv num">10,353<span class="ar">→</span>7,253</span><span class="d up-bad">−29.9%</span></div>
@@ -317,23 +408,10 @@
         <div class="mrow"><span class="ml">小时 ROI</span><span class="mv num">13.89<span class="ar">→</span>7.06</span><span class="d">14 点 1,225,555₫，ROI 8.94</span></div>
         <div class="mrow"><span class="ml">点击下单率（对照）</span><span class="mv num">7.69%–8.34%</span><span class="d">12:55–13:55，高于 11:55 的 6.58%</span></div>
       </div>
-      <div class="col"><div class="ct">初步推测<small>可能出在"广告成本 → 观看"这一层，下单转化没有明显变差</small></div>
-        <ul class="ev">
-          <li><span class="tag">数据支持</span><span>头部抽奖视频 …3944 在 13 点消耗从 52.2 万翻倍到 108.2 万₫（+107.4%），播放 340→679，直接 ROI 4.35→3.36</span></li>
-          <li><span class="tag">数据支持</span><span>巧克力新品视频 …7974 在 13–14 点放量（播放 5→63→135），14 点直接 ROI 2.25</span></li>
-          <li><span class="tag">数据支持</span><span>高留存视频 …9938（13 点 ROI 7.83）只花了 3.6 万₫</span></li>
-          <li><span class="tag">已排除</span><span>换主播 / 掉线：回放 12:59–13:00 是同一位主播，互动密集</span></li>
-          <li><span class="tag">已排除</span><span>人工改预算 / 目标：后台操作日志当天 0 变更</span></li>
-        </ul>
-      </div>
-      <div class="col"><div class="ct">可以考虑</div>
-        <ol class="act">
-          <li>对比 …3944（黄金抽奖钩子，单播成本 1,334₫）和 …9938（氛围钩子，平均停留 131.6s、ROI 7.47），评估是否在回落时段限制前者</li>
-          <li>补充高留存的氛围类视频</li>
-        </ol>
-      </div>
+      <div class="col"><div class="ct">流量 / 人 / 货 / 场<small>左边是看到的，右边是推测</small></div><table class="four"><tr><th></th><th>看到的数据 / 记录</th><th>可能的原因</th></tr><tr><td class="ln">流量<small>入口 / 视频</small></td><td>曝光 605,018→181,518（30 分钟）。抽奖视频 …3944 消耗 52.2 万→108.2 万₫，播放 340→679，直接 ROI 4.35→3.36；巧克力新品 …7974 播放 5→63→135，14 点直接 ROI 2.25；高留存视频 …9938 只花 3.6 万₫。广告操作日志 0 变更。</td><td class="g">流量脉冲结束后，广告系统继续追量，增量更多流向转化偏低的素材。</td></tr><tr><td class="ln">人<small>在线 / 停留</small></td><td>在线峰值 521（12:10）→ 249–273（13:10–13:55）。广告 10s 留存 53.21%→42.55%。分时平均停留没有数据。</td><td class="g">进来的人停留变短，可能影响点击。</td></tr><tr><td class="ln">货<small>置顶 / 库存</small></td><td>13:00 置顶 1 号面包 60 支混味装；12:42、14:09 短暂切魔芋爽。14:17 库存快照 12 支装面包 801。价格未核。</td><td class="g none"><span class=muted>—</span></td></tr><tr><td class="ln">场<small>主播 / 抽奖</small></td><td>回放 12:59–13:00：同一位主播，高密度念单、推 3 号链接优惠。抽奖 12:34（+1,836 观看）、13:18（+1,882）、14:16、14:53。</td><td class="g">抽奖带来的观众点击商品意愿较低，可能拉低点击/观看；另外 12 点的点击/观看 95% 本身偏高，13 点的 62% 接近全场 68%，有一部分是回落到正常水平。</td></tr></table></div>
     </div>
-    <details><summary>查看证据：13:00 回放记录 · 单视频分小时数据</summary>
+    <div class="todo"><div class="ct">建议进一步查</div><ul><li>付费 / 自然曝光的分时拆分</li><li>13 点完整回放：讲品顺序、置顶切换时刻</li><li>抽奖前后 15 分钟的点击/观看对比</li><li>13–14 点 SKU 价格与库存</li><li>…3944 在回落时段的消耗规则</li></ul></div>
+    <details><summary>查看原始记录：13:00 回放记录 · 单视频分小时数据</summary>
       <div class="inner">
         <div>
           <p><b>12:59:15–13:00:00</b> 同一位女主播高密度念单致谢（Bác Bướm、Bác Phát Sắt），区分 1/2/3/4 号链接赠品，连续欢迎新进观众。</p>
@@ -369,10 +447,11 @@
 
   <!-- B -->
   <section class="card det" id="B">
-    <div class="dh"><span class="id">B</span><h3>晚间流量高峰时出现断货，之后消耗再次偏高</h3><span class="t">18:25–19:55</span><span class="tag q">有 1 处证据冲突待核</span></div>
-    <p class="judg"><span>初步判断</span>人和点击都进来了，但观众在问的魔芋爽和巧克力面包已经卖完，下单率可能因此走低；19 点流量回落后，消耗又出现和 A 类似的上升。</p>
-    <div class="cols">
-      <div class="col"><div class="ct">数据事实<small>17:55 窗 → 18:25 窗</small></div>
+    <div class="dh"><span class="id">B</span><h3>曝光和点击上升，点击下单率降到全场最低</h3><span class="t">18:25–19:55</span><span class="tag q">原因为推测 · 1 处数据冲突</span></div>
+    <p class="summ"><span>数据事实</span>18:25–18:55 曝光 +307.9%、商品点击 +159.6%，点击下单率从 7.54% 降到 4.36%（全场最低），之后两个时段回升到 5.79%、7.32%；19 点广告消耗 +48.7%，小时 ROI 13.73→8.53。</p>
+    <div class="fnl" data-w0="17:55" data-w1="18:25" data-lab="17:55 窗 → 18:25 窗"></div>
+    <div class="dgrid">
+      <div class="col"><div class="ct">关键数据<small>17:55 窗 → 18:25 窗</small></div>
         <div class="mrow"><span class="ml">直播曝光（30 分钟）</span><span class="mv num">78,218<span class="ar">→</span>319,073</span><span class="d up-good">+307.9%，在线 306</span></div>
         <div class="mrow"><span class="ml">商品点击（30 分钟）</span><span class="mv num">1,034<span class="ar">→</span>2,684</span><span class="d up-good">+159.6%，点击/观看 76.9%</span></div>
         <div class="mrow"><span class="ml">点击下单率</span><span class="mv num">7.54%<span class="ar">→</span>4.36%</span><span class="d up-bad">−3.18pp，全场最低</span></div>
@@ -381,24 +460,10 @@
         <div class="mrow"><span class="ml">小时 ROI</span><span class="mv num">13.73<span class="ar">→</span>8.53</span><span class="d">18 点 → 19 点</span></div>
         <div class="mrow"><span class="ml">之后恢复</span><span class="mv num">5.79%<span class="ar">→</span>7.32%</span><span class="d">18:55、19:25 窗点击下单率</span></div>
       </div>
-      <div class="col"><div class="ct">初步推测<small>18:25 可能在"点击 → 下单"；19:00 可能在"广告成本 → 观看"</small></div>
-        <ul class="ev">
-          <li><span class="tag">回放记录</span><span>18:39 主播说 3 号巧克力味售罄；18:40:00–16 约 16 秒静默；18:40:17 口播"魔芋爽已售罄"</span></li>
-          <li><span class="tag">评论记录</span><span>18:38:45 问"麻辣魔芋什么时候有货"，18:41:10 问"魔芋爽几号链接"</span></li>
-          <li><span class="tag">数据支持</span><span>当天 09:37 新发视频 …6824 在 18 点播放 21→99（+371%），…7623 105→131，可能带来了找魔芋爽 / 抽奖的人</span></li>
-          <li><span class="tag">数据支持</span><span>19 点 …3944 消耗 16.6 万→42.1 万₫（+153%），直接 ROI 3.58；面包视频 …5606 直接 ROI 8.99→0.80</span></li>
-        </ul>
-        <div class="pending">待核：1 分钟趋势页显示 18:40–18:45 置顶为魔芋爽 24g（1738344306642486927），回放 18:40:41 画面置顶却是 3 号红袋面包（1739070369537885839）。可能是 1 分钟内快速切换，秒级顺序还没核清。</div>
-      </div>
-      <div class="col"><div class="ct">可以考虑</div>
-        <ol class="act">
-          <li>核查魔芋爽 24g、巧克力面包断货前后的补货联动</li>
-          <li>新视频在 18 点起量时，先确认对应货盘</li>
-          <li>复核 19 点 …3944、…5606 追量效率偏低的原因</li>
-        </ol>
-      </div>
+      <div class="col"><div class="ct">流量 / 人 / 货 / 场<small>左边是看到的，右边是推测</small></div><table class="four"><tr><th></th><th>看到的数据 / 记录</th><th>可能的原因</th></tr><tr><td class="ln">流量<small>入口 / 视频</small></td><td>短视频头像观看（15 分钟）237→475→1,354。当天 09:37 新发视频 …6824 在 18 点播放 21→99；…7623 105→131。19 点 …3944 消耗 16.6 万→42.1 万₫，直接 ROI 3.58；…5606 直接 ROI 8.99→0.80。</td><td class="g">新视频带来的观众可能是冲着魔芋爽 / 抽奖来的；19 点广告追量情况和 A 类似。</td></tr><tr><td class="ln">人<small>在线 / 评论</small></td><td>在线 116→171→306。18:38:45 评论问"麻辣魔芋什么时候有货"，18:41:10 问"魔芋爽几号链接"。</td><td class="g">想买的东西买不到，可能是点击高、下单低的原因之一。</td></tr><tr><td class="ln">货<small>库存 / 置顶</small></td><td>18:39 口播 3 号巧克力味售罄；18:40:17 口播魔芋爽售罄。播后快照魔芋爽 24g 5 个 SKU 自 21:05 起为 0。1 分钟数据显示 18:40–18:45 置顶魔芋爽，回放 18:40:41 画面置顶 3 号红袋面包，两者不一致。</td><td class="g">断货可能压低了下单率。播中具体断货时刻没有数据，暂时对不上。</td></tr><tr><td class="ln">场<small>主播 / 节奏</small></td><td>18:40:00–18:40:16 约 16 秒无讲话，有翻找声；之后主播念已下单用户名。</td><td class="g none"><span class=muted>—</span></td></tr></table></div>
     </div>
-    <details><summary>查看证据：18:40 回放记录 · 单视频分小时数据</summary>
+    <div class="todo"><div class="ct">建议进一步查</div><ul><li>魔芋爽、巧克力面包播中断货的准确时刻</li><li>18:25–18:55 下单的 SKU 分布</li><li>18:40 前后置顶的秒级切换顺序</li><li>付费 / 自然曝光的分时拆分</li><li>19 点 …3944、…5606 追量的消耗规则</li></ul></div>
+    <details><summary>查看原始记录：18:40 回放记录 · 单视频分小时数据</summary>
       <div class="inner">
         <div>
           <p><b>18:39:15–18:40:00</b> 介绍 1 号链接 12/20/30/60 支装（芝士 / 黄油奶香），说 3 号巧克力味已售罄（vị sô cô la hết rồi），末尾约 4 秒停顿。</p>
@@ -430,10 +495,11 @@
 
   <!-- C -->
   <section class="card det" id="C">
-    <div class="dh"><span class="id">C</span><h3>午间短视频头像引流集中放量</h3><span class="t">11:55–12:25</span><span class="tag">有渠道与回放数据支持</span></div>
-    <p class="judg"><span>初步判断</span>可能是今天最值得参考的 30 分钟：抽奖素材集中放量，同时主播切魔芋爽、货也够。进房率降到 1.10% 看起来是渠道结构变化，不一定说明直播间承接变差。</p>
-    <div class="cols">
-      <div class="col"><div class="ct">数据事实<small>11:25 窗 → 11:55 窗</small></div>
+    <div class="dh"><span class="id">C</span><h3>曝光和观看大幅上升，30 分钟 GMV 全场最高</h3><span class="t">11:55–12:25</span><span class="tag q">原因为推测</span></div>
+    <p class="summ"><span>数据事实</span>曝光 +458.7%、观看 +135.0%、在线 521，GMV 19,505,324₫（占全场 16.8%），12 点小时 ROI 13.89；进房率从 2.62% 降到 1.10%，点击/观看从 59% 升到 95%。</p>
+    <div class="fnl" data-w0="11:25" data-w1="11:55" data-lab="11:25 窗 → 11:55 窗"></div>
+    <div class="dgrid">
+      <div class="col"><div class="ct">关键数据<small>11:25 窗 → 11:55 窗</small></div>
         <div class="mrow"><span class="ml">直播曝光（30 分钟）</span><span class="mv num">108,296<span class="ar">→</span>605,018</span><span class="d up-good">+458.7%</span></div>
         <div class="mrow"><span class="ml">观看（30 分钟）</span><span class="mv num">2,842<span class="ar">→</span>6,679</span><span class="d up-good">+135.0%，在线峰值 521</span></div>
         <div class="mrow"><span class="ml">GMV（30 分钟）</span><span class="mv num">19,505,324₫</span><span class="d">占全场 16.8%</span></div>
@@ -441,22 +507,10 @@
         <div class="mrow"><span class="ml">12 点广告</span><span class="mv num">ROI 13.89</span><span class="d">全场最高，10s 留存 53.21%</span></div>
         <div class="mrow"><span class="ml">进房率</span><span class="mv num">2.62%<span class="ar">→</span>1.10%</span><span class="d">−1.52pp，见右侧</span></div>
       </div>
-      <div class="col"><div class="ct">初步推测<small>主要是流量入口结构变化</small></div>
-        <ul class="ev">
-          <li><span class="tag">数据支持</span><span>短视频头像观看 318→1,799→2,072，占比 56.7%→58.7%；30 分钟贡献 3,871 次观看</span></li>
-          <li><span class="tag">数据支持</span><span>该入口整场进房率 0.93%，低于直播预览 2.33%，占比上升会拉低大盘进房率</span></li>
-          <li><span class="tag">数据支持</span><span>12 点多条抽奖素材同时放量：…0802 118→255、…7623 160→248、…1016 36→103、…3944 272→340</span></li>
-          <li><span class="tag">回放记录</span><span>12:01 置顶切魔芋爽 24g，主播说"快没货了"，评论区在问混装和 2 号链接</span></li>
-        </ul>
-      </div>
-      <div class="col"><div class="ct">可以考虑</div>
-        <ol class="act">
-          <li>把 …0802（2s 留存 64.05%、CTR 2.90%）和 12:01 魔芋爽逼单话术，试着作为午间高峰的固定组合</li>
-          <li>高峰前确认魔芋爽、混装库存</li>
-        </ol>
-      </div>
+      <div class="col"><div class="ct">流量 / 人 / 货 / 场<small>左边是看到的，右边是推测</small></div><table class="four"><tr><th></th><th>看到的数据 / 记录</th><th>可能的原因</th></tr><tr><td class="ln">流量<small>入口 / 视频</small></td><td>短视频头像观看 318→1,799→2,072，占比 56.7%→58.7%；该入口整场进房率 0.93%，直播预览 2.33%。12 点播放增量：…0802 +137、…7623 +88、…3944 +68、…1016 +67。</td><td class="g">多条抽奖视频同时起量带来了大部分新增观看；进房率下降可能是低进房率入口占比变大造成的。是付费加量还是自然推荐，现在分不出来。</td></tr><tr><td class="ln">人<small>在线 / 评论</small></td><td>在线 202→475→521。12 点广告 10s 留存 53.21%（全场最高）。评论在问三味混装、催上 2 号链接、问面包新不新鲜。</td><td class="g none"><span class=muted>—</span></td></tr><tr><td class="ln">货<small>置顶 / 库存</small></td><td>12:01:46 置顶由 1 号面包切到魔芋爽 24g；12:08 再次短暂切魔芋爽。</td><td class="g">切魔芋爽可能拉高了点击；当时有货。</td></tr><tr><td class="ln">场<small>主播 / 话术</small></td><td>回放 12:00–12:01：主播点名推 2 号魔芋爽，说"快没货了"，强调下单送 2 个红包，无静默。该时段内没有抽奖（下一场 12:34）。</td><td class="g">逼单话术可能提升了下单。</td></tr></table></div>
     </div>
-    <details><summary>查看证据：12:01 回放记录 · 单视频分小时数据</summary>
+    <div class="todo"><div class="ct">建议进一步查</div><ul><li>这几条视频起量是付费加量还是自然推荐</li><li>这些视频 12 点前是否有发布或加热动作</li><li>魔芋爽在该时段的成交占比</li><li>12 点前后的投放出价 / 预算节奏</li></ul></div>
+    <details><summary>查看原始记录：12:01 回放记录 · 单视频分小时数据</summary>
       <div class="inner">
         <div>
           <p><b>12:00:15–12:01:00</b> 回复"没有混味魔芋"，引导拍 1/3 号面包；点名 Ng Thi Nhungg 推 2 号魔芋爽，说"sắp hết hàng rồi（快没货了）"，强调正品现做。</p>
@@ -489,31 +543,21 @@
 
   <!-- D -->
   <section class="card det" id="D">
-    <div class="dh"><span class="id">D</span><h3>尾盘人少，但客单价和观看 GPM 最高</h3><span class="t">19:55–21:00</span><span class="tag q">推测，待验证</span></div>
-    <p class="judg"><span>初步判断</span>人少但买得贵、转化高。原因还说不清，建议先拆 SKU 结构再决定要不要加投。</p>
-    <div class="cols">
-      <div class="col"><div class="ct">数据事实</div>
+    <div class="dh"><span class="id">D</span><h3>曝光和在线下降，客单价和观看 GPM 上升</h3><span class="t">19:55–21:00</span><span class="tag q">原因为推测</span></div>
+    <p class="summ"><span>数据事实</span>曝光 77,247→42,547（30 分钟），在线 138→74；客单价 50,602→61,531→70,053₫，20:25 点击下单率 8.12%，观看 GPM 3,204,639₫（全场最高）；20 点小时 ROI 13.17，消耗 47.8 万₫。</p>
+    <div class="fnl" data-w0="19:25" data-w1="20:25" data-lab="19:25 窗 → 20:25 窗"></div>
+    <div class="dgrid">
+      <div class="col"><div class="ct">关键数据</div>
         <div class="mrow"><span class="ml">曝光（30 分钟）</span><span class="mv num">45,802<span class="ar">→</span>42,547</span><span class="d">在线 98→79→74</span></div>
         <div class="mrow"><span class="ml">客单价</span><span class="mv num">48,394<span class="ar">→</span>61,531<span class="ar">→</span>70,053₫</span><span class="d up-good">全场均值 → 19:55 → 20:25，+44.8%</span></div>
         <div class="mrow"><span class="ml">点击下单率（20:25 窗）</span><span class="mv num">8.12%</span><span class="d">回升</span></div>
         <div class="mrow"><span class="ml">观看 GPM（20:25 窗）</span><span class="mv num">3,204,639₫</span><span class="d up-good">全场最高</span></div>
         <div class="mrow"><span class="ml">20 点广告</span><span class="mv num">ROI 13.17</span><span class="d">消耗 477,548₫</span></div>
       </div>
-      <div class="col"><div class="ct">初步推测<small>可能在"订单 → GMV"层，客单价上移</small></div>
-        <ul class="ev">
-          <li><span class="tag">回放记录</span><span>19:59–20:00 主播在解释红包 1k–500k 随机和补发流程，没有看到集中推大规格组合</span></li>
-          <li><span class="tag q">推测</span><span>21:05 快照显示 12 支低价面包（1739161322288088719）库存为 0，低价入门款售罄可能被动推高客单价</span></li>
-          <li><span class="tag q">推测</span><span>晚间人群本身偏好大规格</span></li>
-        </ul>
-      </div>
-      <div class="col"><div class="ct">可以考虑</div>
-        <ol class="act">
-          <li>先核 19:55–21:00 成交的 SKU 规格占比</li>
-          <li>如果确实是高规格组合自然承接，可以在 20 点前后补高客单引流素材</li>
-        </ol>
-      </div>
+      <div class="col"><div class="ct">流量 / 人 / 货 / 场<small>左边是看到的，右边是推测</small></div><table class="four"><tr><th></th><th>看到的数据 / 记录</th><th>可能的原因</th></tr><tr><td class="ln">流量<small>入口 / 视频</small></td><td>曝光和各视频播放同步下降（…3944 271→230，…0802 82→56）；…0802 20 点直接 ROI 14.83，…5606 9.71。</td><td class="g none"><span class=muted>—</span></td></tr><tr><td class="ln">人<small>在线 / 评论</small></td><td>在线 98→79→74。19:59–20:01 评论反馈"红包只抽到 2k"，老客评论"已抢""面包很好吃"。</td><td class="g">留下来的人可能老客比例更高，更愿意买大规格。</td></tr><tr><td class="ln">货<small>SKU / 库存</small></td><td>21:05 快照 12 支装低价面包（1739161322288088719）库存 0，22:00 补到 1,000。分时 SKU 成交没有数据。</td><td class="g">低价入门款售罄可能被动抬高了客单价。</td></tr><tr><td class="ln">场<small>主播 / 话术</small></td><td>回放 19:59–20:00：主播在解释红包 1k–500k 随机和补发流程，这 90 秒里没有集中推大规格组合。</td><td class="g none"><span class=muted>—</span></td></tr></table></div>
     </div>
-    <details><summary>查看证据：20:00 回放记录 · 单视频分小时数据</summary>
+    <div class="todo"><div class="ct">建议进一步查</div><ul><li>19:55–21:00 成交的 SKU 规格占比</li><li>12 支装面包售罄的准确时刻</li><li>这段时间新老客占比</li><li>20 点前后是否有价格 / 赠品变化</li></ul></div>
+    <details><summary>查看原始记录：20:00 回放记录 · 单视频分小时数据</summary>
       <div class="inner">
         <div>
           <p><b>19:59:15–20:00:00</b> 主播处理评论区对红包（lì xì）金额的质疑，说明 1k–500k 随机，漏发可拍开箱视频联系客服补发（gửi bù）。</p>
@@ -764,6 +808,92 @@ table('t-def', ['~核验项','~说明'], [
   ['GMV 与广告口径','大屏 GMV 和 GMV Max 归因收入（118,276,647₫）都含退款/取消，且归因窗口不同，不等于净营收；cost（11,429,650₫）与 net_cost（8,338,811₫）差异来自 ROI 保护赔付；广告费未计越南平台税费。'],
   ['商品 CTR vs LIVE CTR','商品 CTR = 商品点击 / 商品曝光 = 36,273 / 444,806 = 8.15%；LIVE CTR = 点击 / 观看 = 68.35%（大屏显示 68.37%）。'],
   ['数据盲区','① 12:50–13:15 与 18:35–19:00 的完整回放与滚动评论；② 核心视频在广告后台的分小时波谱需持续拉取；③ 退款率与单品毛利。']]);
+
+/* ---------- funnel helpers ---------- */
+const COL = {t:0, exp:1, views:2, online:4, clicks:5, orders:8, gmv:10};
+const num = x => +String(x).replace(/[,%₫]/g, '');
+const W = {}; T30.forEach(r => W[r[0]] = r);
+function agg(keys){ const o = {exp:0, views:0, clicks:0, orders:0, gmv:0}; keys.split('+').forEach(k => { const r = W[k]; for (const f in o) o[f] += num(r[COL[f]]); }); return o; }
+const TOT = T30.reduce((o, r) => { o.exp += num(r[1]); o.views += num(r[2]); o.clicks += num(r[5]); o.orders += num(r[8]); o.gmv += num(r[10]); return o; }, {exp:0, views:0, clicks:0, orders:0, gmv:0});
+const BASE = [ (TOT.exp - num(T30[T30.length-1][1])) / (T30.length - 1), TOT.views/TOT.exp, TOT.clicks/TOT.views, TOT.orders/TOT.clicks, TOT.gmv/TOT.orders ];
+const LAYERS = [
+  {n:'曝光', f:o => o.exp, show:v => fmt(v)},
+  {n:'进房率', f:o => o.views / o.exp, show:v => (v*100).toFixed(2) + '%'},
+  {n:'点击/观看', f:o => o.clicks / o.views, show:v => (v*100).toFixed(1) + '%'},
+  {n:'点击下单率', f:o => o.orders / o.clicks, show:v => (v*100).toFixed(2) + '%'},
+  {n:'客单价', f:o => o.gmv / o.orders, show:v => fmt(v) + '₫'}];
+const pct = r => (r >= 1 ? '+' : '−') + Math.abs((r - 1)*100).toFixed(r > 3 || r < 0.34 ? 0 : 1) + '%';
+const CH = [['短视频头像','c_vp'],['直播预览','c_lp'],['直播滑入','c_ls'],['商城滑入','c_ss'],['商城预览','c_sp']];
+function chViews(keys){ const o = {}; CH.forEach(([n,k]) => o[n] = 0); let tot = 0;
+  keys.split('+').forEach(t => { const i = idx(t); [i, i+1].forEach(j => { if (j < N) { CH.forEach(([n,k]) => o[n] += S[k][j]); tot += S.views[j]; } }); });
+  o['其他'] = tot - CH.reduce((s,[n]) => s + o[n], 0); return o; }
+
+document.querySelectorAll('.fnl').forEach(box => {
+  const a = agg(box.dataset.w0), b = agg(box.dataset.w1);
+  const rs = LAYERS.map(L => ({L, v0:L.f(a), v1:L.f(b)})).map(x => ({...x, r:x.v1/x.v0, ln:Math.log(x.v1/x.v0)}));
+  const G = b.gmv / a.gmv, lnG = Math.log(G);
+  const maxAbs = Math.max(...rs.map(x => Math.abs(x.ln)));
+  const key = rs.reduce((m, x) => Math.abs(x.ln) > Math.abs(m.ln) ? x : m);
+  let h = `<div class="ft">漏斗拆解<small>${box.dataset.lab} · 每一环对 GMV 的影响，条越长影响越大，蓝 = 往上拉，红 = 往下拉，灰字为全场水平</small></div><div class="steps">`;
+  rs.forEach((x, i) => { const w = Math.abs(x.ln)/maxAbs*100;
+    h += `<div class="st${x === key ? ' key' : ''}"><div class="n">${x.L.n}</div><div class="x num">${x.L.show(x.v0)}<span class="ar">→</span>${x.L.show(x.v1)}</div>
+      <div class="c num ${x.r >= 1 ? 'up-good' : 'up-bad'}">${pct(x.r)}</div><div class="base num">全场${i === 0 ? '平均' : ''} ${x.L.show(BASE[i])}</div>
+      <div class="bar"><i style="left:0;width:${w}%;background:${x.r >= 1 ? 'var(--blue)' : 'var(--bad)'}"></i></div>${x === key ? '<div class="keytag">对 GMV 影响最大</div>' : ''}</div>`; });
+  h += `<div class="st res"><div class="n">= GMV</div><div class="x num">${fmt(a.gmv)}<span class="ar">→</span>${fmt(b.gmv)}₫</div><div class="c num ${G >= 1 ? 'up-good' : 'up-bad'}">${pct(G)}</div></div></div>`;
+  const pushes = rs.filter(x => Math.sign(x.ln) === Math.sign(lnG)).sort((p,q) => Math.abs(q.ln) - Math.abs(p.ln));
+  const against = rs.filter(x => Math.sign(x.ln) !== Math.sign(lnG) && Math.abs(x.ln) > 0.05).sort((p,q) => Math.abs(q.ln) - Math.abs(p.ln));
+  h += `<div class="say"><b>数据显示：</b>GMV ${pct(G)}，${G >= 1 ? '往上拉' : '往下拉'}最多的是<b>${pushes.slice(0,2).map(x => x.L.n + '（' + pct(x.r) + '）').join('、')}</b>${against.length ? '；' + against.map(x => x.L.n + '（' + pct(x.r) + '）').join('、') + ' 方向相反，抵消了一部分' : ''}。</div>`;
+  const c0 = chViews(box.dataset.w0), c1 = chViews(box.dataset.w1);
+  const d = Object.keys(c0).map(n => [n, c1[n] - c0[n]]).sort((p,q) => Math.abs(q[1]) - Math.abs(p[1]));
+  const dt = d.reduce((s, x) => s + x[1], 0);
+  h += `<div class="src"><b>观看变化来自哪个入口：</b>总观看 ${dt >= 0 ? '+' : '−'}${fmt(Math.abs(dt))}，其中 ` + d.slice(0,3).map(([n,v]) => `${n} ${v >= 0 ? '+' : '−'}${fmt(Math.abs(v))}`).join('、') + `。付费 / 自然推送暂时拆不开（GMV Max 归因收入 1.18 亿₫，和大盘 GMV 接近，它可能把大部分成交都算了进去，需要后台的付费 / 自然流量字段）。</div>`;
+  box.innerHTML = h;
+});
+
+/* ---------- funnel heatmap ---------- */
+(function(){
+  const svg = document.getElementById('c-heat'), L = 92, R = 995, T = 22, rowH = 34;
+  const rows = T30.map(r => ({t:r[0], exp:num(r[1]), views:num(r[2]), online:num(r[4]), clicks:num(r[5]), orders:num(r[8]), gmv:num(r[10])}));
+  const tot = rows.reduce((o, r) => { for (const k in o) o[k] += r[k]; return o; }, {exp:0, views:0, clicks:0, orders:0, gmv:0});
+  const avgOn = rows.slice(0, -1).reduce((s, r) => s + r.online, 0) / (rows.length - 1);
+  const full = rows.slice(0, -1), avgExp = full.reduce((s,r) => s + r.exp, 0)/full.length, avgG = full.reduce((s,r) => s + r.gmv, 0)/full.length;
+  const ROWS = [
+    {n:'曝光', v:r => r.exp, base:avgExp, s:v => short(v), cap:Math.log(3), cmp:'全场每 30 分钟平均'},
+    {n:'在线峰值', v:r => r.online, base:avgOn, s:v => String(v), cap:Math.log(2.5), cmp:'全场各时段平均'},
+    {n:'进房率', v:r => r.views/r.exp, base:tot.views/tot.exp, s:v => (v*100).toFixed(1) + '%', cap:Math.log(2), cmp:'全场'},
+    {n:'点击/观看', v:r => r.clicks/r.views, base:tot.clicks/tot.views, s:v => (v*100).toFixed(0) + '%', cap:Math.log(1.5), cmp:'全场'},
+    {n:'点击下单率', v:r => r.orders/r.clicks, base:tot.orders/tot.clicks, s:v => (v*100).toFixed(1) + '%', cap:Math.log(1.4), cmp:'全场'},
+    {n:'客单价', v:r => r.gmv/r.orders, base:tot.gmv/tot.orders, s:v => (v/1000).toFixed(1) + 'k', cap:Math.log(1.4), cmp:'全场'},
+    {n:'GMV', v:r => r.gmv, base:avgG, s:v => short(v), cap:Math.log(3), cmp:'全场每 30 分钟平均'}];
+  const mix = (c1, c2, t) => { const p = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16)); const a = p(c1), b = p(c2); return `rgb(${a.map((v,i) => Math.round(v + (b[i]-v)*t)).join(',')})`; };
+  const color = z => z >= 0 ? mix('#efefef', '#257de0', z) : mix('#efefef', '#dc3c3d', -z);
+  const cw = (R - L) / rows.length;
+  rows.forEach((r, j) => { if (j % 2 === 0) el('text', {x:L + j*cw + cw/2, y:T - 8, 'text-anchor':'middle', 'font-size':10.5, fill:'#888'}, svg, r.t); });
+  BANDS.forEach(([k,a,b]) => { const j0 = rows.findIndex(r => r.t >= a), j1 = rows.findIndex(r => r.t >= b); const x1 = L + j0*cw, x2 = L + (j1 < 0 ? rows.length : j1)*cw;
+    el('rect', {x:x1 + 1, y:T + (ROWS.length + 1)*rowH + 4, width:x2 - x1 - 2, height:16, rx:3, fill:'#efede7'}, svg); el('text', {x:(x1 + x2)/2, y:T + (ROWS.length + 1)*rowH + 16, 'text-anchor':'middle', 'font-size':11, 'font-weight':700, fill:'#666'}, svg, k); });
+  ROWS.forEach((R0, i) => {
+    const y = T + i*rowH;
+    el('text', {x:L - 8, y:y + rowH/2 + 4, 'text-anchor':'end', 'font-size':12, fill:'#1a1a1a', 'font-weight': i === 5 ? 700 : 400}, svg, R0.n);
+    rows.forEach((r, j) => {
+      const v = R0.v(r), z = Math.max(-1, Math.min(1, Math.log(v / R0.base) / R0.cap)), g = el('g', {}, svg);
+      el('rect', {x:L + j*cw + 1, y:y + 1, width:cw - 2, height:rowH - 2, rx:3, fill:color(z)}, g);
+      el('text', {x:L + j*cw + cw/2, y:y + rowH/2 + 4, 'text-anchor':'middle', 'font-size':10, fill:Math.abs(z) > 0.6 ? '#fff' : '#333'}, g, R0.s(v));
+      g.addEventListener('mousemove', e => showTip(e, `${r.t} 起 30 分钟${j === rows.length - 1 ? '（只有 5 分钟）' : ''}<br>${R0.n} <b>${R0.s(v)}</b><br>${R0.cmp} ${R0.s(R0.base)} · ${pct(v / R0.base)}`));
+      g.addEventListener('mouseleave', hideTip);
+    });
+  });
+  const EV = {'10:25':[['抽','10:52 抽奖 #1，增观看 900']], '11:55':[['置','12:01 置顶切魔芋爽 24g；12:08 再次短暂切魔芋爽']], '12:25':[['抽','12:34 抽奖 #2，增观看 1,836'],['置','12:42 短暂切魔芋爽']],
+    '12:55':[['抽','13:18 抽奖 #3，增观看 1,882']], '13:55':[['置','14:09 短暂切魔芋爽'],['抽','14:16 抽奖 #4，增观看 1,210']], '14:25':[['抽','14:53 抽奖 #5，增观看 1,170']], '14:55':[['置','15:12 置顶切夏日组合 / 神龙']],
+    '15:25':[['抽','15:28 抽奖 #6，增观看 959']], '16:25':[['置','16:40 掉置顶 1 分钟']], '16:55':[['置','16:59 短暂切魔芋爽']], '17:25':[['抽','17:37 抽奖 #7，增观看 1,002']],
+    '18:25':[['置','18:40 置顶魔芋爽（1 分钟数据，与回放画面不一致）'],['缺','18:39 口播巧克力售罄；18:40:17 口播魔芋爽售罄']]};
+  const ey = T + ROWS.length*rowH;
+  el('text', {x:L - 8, y:ey + rowH/2 + 4, 'text-anchor':'end', 'font-size':12, fill:'#1a1a1a'}, svg, '现场事件');
+  rows.forEach((r, j) => { const evs = EV[r.t]; const g = el('g', {}, svg);
+    el('rect', {x:L + j*cw + 1, y:ey + 1, width:cw - 2, height:rowH - 2, rx:3, fill: evs ? '#fbfaf6' : 'transparent', stroke: evs ? '#d8d5cc' : 'none'}, g);
+    if (!evs) return;
+    el('text', {x:L + j*cw + cw/2, y:ey + rowH/2 + 4, 'text-anchor':'middle', 'font-size':11, 'font-weight':700, fill:'#333'}, g, evs.map(e => e[0]).join(' '));
+    g.addEventListener('mousemove', e => showTip(e, evs.map(x => x[1]).join('<br>'))); g.addEventListener('mouseleave', hideTip); });
+})();
 </script>
 </body>
 </html>
